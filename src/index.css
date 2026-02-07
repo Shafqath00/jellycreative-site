@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 14 99% 57%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 45 100% 58%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 45 100% 58%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 14 99% 57%;
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-black font-body antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .pill {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-full border-[3px] border-black font-display font-bold text-sm tracking-wide transition-all duration-200;
+  }
+  
+  .pill-primary {
+    @apply bg-black text-white border-black hover:translate-y-[-3px] hover:shadow-[6px_6px_0_#fe4d23];
+  }
+  
+  .pill-white {
+    @apply bg-white text-black border-black hover:translate-y-[-3px] hover:shadow-[6px_6px_0_#000];
+  }
+  
+  .pill-yellow {
+    @apply bg-yellow text-black border-black hover:translate-y-[-3px] hover:shadow-[6px_6px_0_#000];
+  }
+  
+  .card {
+    @apply rounded-[28px] border-[3px] border-black shadow-[8px_8px_0_#000] overflow-hidden;
+  }
+  
+  .sticker {
+    @apply flex items-center justify-center rounded-[18px] border-[3px] border-black shadow-[5px_5px_0_#000] font-display font-bold;
+  }
+  
+  .headline-display {
+    @apply font-display font-extrabold uppercase leading-[0.9] tracking-[-0.03em];
+    font-size: clamp(40px, 7vw, 90px);
+  }
+  
+  .headline-section {
+    @apply font-display font-bold uppercase leading-[0.95];
+    font-size: clamp(32px, 5vw, 64px);
+  }
+  
+  .text-mono-label {
+    @apply font-mono font-medium uppercase text-xs tracking-[0.15em];
+  }
+
+  /* Background patterns */
+  .bg-pattern-dots {
+    background-image: radial-gradient(circle, rgba(0,0,0,0.15) 2px, transparent 2px);
+    background-size: 24px 24px;
+  }
+
+  .bg-pattern-lines {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(0,0,0,0.08) 20px,
+      rgba(0,0,0,0.08) 22px
+    );
+  }
+
+  .bg-pattern-grid {
+    background-image: 
+      linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-pattern-waves {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='30' viewBox='0 0 60 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 15 Q15 0 30 15 T60 15' stroke='rgba(0,0,0,0.12)' fill='none' stroke-width='2'/%3E%3C/svg%3E");
+  }
+
+  .bg-pattern-zigzag {
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20 L10 0 L20 20 L30 0 L40 20' stroke='rgba(0,0,0,0.1)' fill='none' stroke-width='2'/%3E%3C/svg%3E");
+  }
+
+  .bg-pattern-circles {
+    background-image: radial-gradient(circle, rgba(0,0,0,0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
