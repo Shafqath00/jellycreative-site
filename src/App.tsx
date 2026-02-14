@@ -21,17 +21,26 @@ gsap.registerPlugin(ScrollTrigger);
 
 function App() {
   useEffect(() => {
-    const lenis = new Lenis();
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.5,
+    });
 
     lenis.on('scroll', ScrollTrigger.update);
 
-    gsap.ticker.add((time) => {
+    const rafCallback = (time: number) => {
       lenis.raf(time * 1000);
-    });
+    };
 
+    gsap.ticker.add(rafCallback);
     gsap.ticker.lagSmoothing(0);
 
     const timeout = setTimeout(() => {
+      // Don't run snapping logic on mobile
+      if (window.innerWidth < 768) return;
+
       const pinned = ScrollTrigger.getAll()
         .filter((st) => st.vars.pin)
         .sort((a, b) => a.start - b.start);
@@ -75,10 +84,8 @@ function App() {
     return () => {
       clearTimeout(timeout);
       ScrollTrigger.getAll().forEach((st) => st.kill());
+      gsap.ticker.remove(rafCallback);
       lenis.destroy();
-      gsap.ticker.remove((time) => {
-        lenis.raf(time * 1000);
-      });
     };
   }, []);
 

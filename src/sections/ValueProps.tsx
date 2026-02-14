@@ -33,16 +33,16 @@ const ValueProps = () => {
       // Animate headline
       gsap.fromTo(
         headlineRef.current?.querySelectorAll('.headline-line') || [],
-        { x: '-50vw', opacity: 0 },
+        { y: 40, opacity: 0 },
         {
-          x: 0,
+          y: 0,
           opacity: 1,
           stagger: 0.1,
-          duration: 1,
+          duration: 0.8,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 80%',
+            start: 'top 85%',
             toggleActions: 'play none none none',
           },
         }
@@ -51,13 +51,12 @@ const ValueProps = () => {
       // Animate cards
       gsap.fromTo(
         cardsRef.current?.querySelectorAll('.feature-card') || [],
-        { y: 60, opacity: 0, scale: 0.9 },
+        { y: 40, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          scale: 1,
-          stagger: 0.15,
-          duration: 0.8,
+          stagger: 0.12,
+          duration: 0.7,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: cardsRef.current,
@@ -87,7 +86,7 @@ const ValueProps = () => {
           ease: 'power2.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top bottom',
+            start: 'top 85%',
             toggleActions: 'play none none none',
           },
         }
@@ -105,7 +104,7 @@ const ValueProps = () => {
           ease: 'power2.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top bottom',
+            start: 'top 85%',
             toggleActions: 'play none none none',
           },
         }

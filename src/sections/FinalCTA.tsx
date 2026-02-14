@@ -14,18 +14,17 @@ const FinalCTA = () => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         cardRef.current,
-        { y: 100, opacity: 0, scale: 0.9 },
+        { y: 60, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          scale: 1,
-          delay: 0.2,
-          duration: 1,
+          delay: 0.1,
+          duration: 0.9,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top bottom',
-            toggleActions: 'play none',
+            start: 'top 85%',
+            toggleActions: 'play none none none',
           },
         }
       );

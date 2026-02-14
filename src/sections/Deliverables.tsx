@@ -27,7 +27,7 @@ const Deliverables = () => {
 
   useEffect(() => {
     const isMobile = window.innerWidth < 768;
-    
+
     const ctx = gsap.context(() => {
       // Floating stars animation - only on desktop
       if (!isMobile) {
@@ -67,11 +67,11 @@ const Deliverables = () => {
           {
             x: 0,
             opacity: 1,
-            duration: isMobile ? 0.4 : 0.6,
+            duration: isMobile ? 0.5 : 0.6,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: headlineRef.current,
-              start: 'top bottom',
+              start: isMobile ? 'top 90%' : 'top 100%',
               toggleActions: 'play none none reverse',
             },
           }
@@ -86,11 +86,11 @@ const Deliverables = () => {
           {
             scale: 1,
             rotation: 0,
-            duration: isMobile ? 0.5 : 0.7,
+            duration: isMobile ? 0.6 : 0.7,
             ease: isMobile ? 'power2.out' : 'elastic.out(1, 0.6)',
             scrollTrigger: {
               trigger: headlineRef.current,
-              start: 'top bottom',
+              start: isMobile ? 'top 90%' : 'top 95%',
               toggleActions: 'play none none reverse',
             },
           }
@@ -106,11 +106,11 @@ const Deliverables = () => {
             y: 0,
             opacity: 1,
             duration: 0.5,
-            delay: isMobile ? 0.2 : 0.3,
+            delay: isMobile ? 0 : 0.3,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: headlineRef.current,
-              start: 'top bottom',
+              start: isMobile ? 'top 85%' : 'top 80%',
               toggleActions: 'play none none reverse',
             },
           }
@@ -123,31 +123,45 @@ const Deliverables = () => {
         const icons = cardsRef.current.querySelectorAll('.icon-box');
 
         if (isMobile) {
-          // Mobile: Only animate icons, cards appear without animation
-          gsap.set(cards, {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-          });
+          // Mobile: Animate cards gently instead of just setting them
+          gsap.fromTo(
+            cards,
+            {
+              y: 20,
+              opacity: 0,
+            },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.5,
+              stagger: 0.05,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: cardsRef.current,
+                start: 'top 90%', // Trigger earlier
+                toggleActions: 'play none none reverse',
+              },
+            });
 
-          // Icon pop animation only
+          // Icon pop animation with smoother ease
           gsap.fromTo(
             icons,
             {
               scale: 0,
-              rotation: -90,
+              rotation: -45,
             },
             {
               scale: 1,
               rotation: 0,
               duration: 0.4,
-              stagger: 0.08,
-              ease: 'back.out(1.5)',
+              stagger: 0.05,
+              ease: 'back.out(1.2)', // Slightly less bouncy
               scrollTrigger: {
                 trigger: cardsRef.current,
-                start: 'top bottom',
+                start: 'top 90%',
                 toggleActions: 'play none none reverse',
               },
+              delay: 0.1,
             }
           );
         } else {
@@ -168,7 +182,7 @@ const Deliverables = () => {
               ease: 'back.out(1.2)',
               scrollTrigger: {
                 trigger: cardsRef.current,
-                start: 'top bottom',
+                start: 'top 80%',
                 toggleActions: 'play none none reverse',
               },
             }
@@ -189,7 +203,7 @@ const Deliverables = () => {
               ease: 'back.out(2)',
               scrollTrigger: {
                 trigger: cardsRef.current,
-                start: 'top bottom',
+                start: 'top 80%',
                 toggleActions: 'play none none reverse',
               },
               delay: 0.2,
@@ -215,7 +229,7 @@ const Deliverables = () => {
             ease: isMobile ? 'power2.out' : 'back.out(1.4)',
             scrollTrigger: {
               trigger: outcomeRef.current,
-              start: 'top bottom',
+              start: isMobile ? 'top 90%' : 'top 80%', // Trigger earlier on mobile
               toggleActions: 'play none none reverse',
             },
           }
@@ -235,10 +249,10 @@ const Deliverables = () => {
             ease: isMobile ? 'back.out(1.5)' : 'elastic.out(1, 0.5)',
             scrollTrigger: {
               trigger: outcomeRef.current,
-              start: 'top bottom',
+              start: isMobile ? 'top 90%' : 'top 80%',
               toggleActions: 'play none none reverse',
             },
-            delay: isMobile ? 0.2 : 0.3,
+            delay: isMobile ? 0.1 : 0.3,
           }
         );
       }
@@ -297,7 +311,7 @@ const Deliverables = () => {
                   key={index}
                   className="deliverable-card group flex items-start gap-4 p-4 lg:p-5 bg-white border-[3px] border-black rounded-2xl shadow-[6px_6px_0_#000] hover:translate-y-[-3px] hover:shadow-[9px_9px_0_#000] transition-all duration-300 cursor-default"
                 >
-                  <div className="icon-box w-12 h-12 bg-orange rounded-xl border-[3px] border-black flex items-center justify-center flex-shrink-0 shadow-[3px_3px_0_#000] group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
+                  <div className=" w-12 h-12 bg-orange rounded-xl border-[3px] border-black flex items-center justify-center flex-shrink-0 shadow-[3px_3px_0_#000] group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
                     <item.icon size={20} className="text-white" />
                   </div>
                   <span className="text-sm lg:text-base font-bold text-black pt-2">

@@ -16,27 +16,31 @@ const Process = () => {
   const ctaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Floating stars animation
-      gsap.to(starRef1.current, {
-        y: -20,
-        x: 12,
-        rotation: 25,
-        duration: 3.2,
-        ease: 'sine.inOut',
-        repeat: -1,
-        yoyo: true,
-      });
+    const isMobile = window.innerWidth < 768;
 
-      gsap.to(starRef2.current, {
-        y: 18,
-        x: -15,
-        rotation: -22,
-        duration: 2.6,
-        ease: 'sine.inOut',
-        repeat: -1,
-        yoyo: true,
-      });
+    const ctx = gsap.context(() => {
+      // Floating stars animation - desktop only
+      if (!isMobile) {
+        gsap.to(starRef1.current, {
+          y: -20,
+          x: 12,
+          rotation: 25,
+          duration: 3.2,
+          ease: 'sine.inOut',
+          repeat: -1,
+          yoyo: true,
+        });
+
+        gsap.to(starRef2.current, {
+          y: 18,
+          x: -15,
+          rotation: -22,
+          duration: 2.6,
+          ease: 'sine.inOut',
+          repeat: -1,
+          yoyo: true,
+        });
+      }
 
       // Headline entrance animation
       if (headlineRef.current) {
@@ -44,136 +48,157 @@ const Process = () => {
         const headlineText = headlineRef.current.querySelector('.headline-text');
         const subtext = headlineRef.current.querySelector('.subtext');
 
-        gsap.fromTo(
-          headlineText,
-          {
-            x: -50,
-            opacity: 0,
-          },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 0.6,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: headlineRef.current,
-              start: 'top bottom',
-              toggleActions: 'play none',
-            },
-          }
-        );
+        if (isMobile) {
+          // Simple mobile animation - fade in all together
+          gsap.fromTo(
+            [headlineText, headlineBadge, subtext],
+            { y: 20, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: headlineRef.current,
+                start: 'top 85%',
+                toggleActions: 'play none none none',
+              },
+            }
+          );
+        } else {
+          // Desktop animations - staggered entrance
+          gsap.fromTo(
+            headlineText,
+            { y: 30, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: headlineRef.current,
+                start: 'top 110%',
+                toggleActions: 'play none none none',
+              },
+            }
+          );
 
-        gsap.fromTo(
-          headlineBadge,
-          {
-            scale: 0,
-            rotation: -20,
-          },
-          {
-            scale: 1,
-            rotation: 0,
-            duration: 0.7,
-            ease: 'elastic.out(1, 0.6)',
-            scrollTrigger: {
-              trigger: headlineRef.current,
-              start: 'top bottom',
-              toggleActions: 'play none',
-            },
-          }
-        );
+          gsap.fromTo(
+            headlineBadge,
+            { scale: 0, opacity: 1 },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.7,
+              ease: 'back.out(1.4)',
+              scrollTrigger: {
+                trigger: headlineRef.current,
+                start: 'top 110%',
+                toggleActions: 'play none none none',
+              },
+            }
+          );
 
-        gsap.fromTo(
-          subtext,
-          {
-            y: 20,
-            opacity: 0,
-          },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.5,
-            delay: 0.3,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: headlineRef.current,
-              start: 'top bottom',
-              toggleActions: 'play none',
-            },
-          }
-        );
+          gsap.fromTo(
+            subtext,
+            { y: 20, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              delay: 0.15,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: headlineRef.current,
+                start: 'top 110%',
+                toggleActions: 'play none none none',
+              },
+            }
+          );
+        }
       }
 
-      // Process cards staggered entrance
+      // Process cards entrance
       if (cardsRef.current) {
         const cards = cardsRef.current.querySelectorAll('.process-card');
-
-        gsap.fromTo(
-          cards,
-          {
-            y: 80,
-            opacity: 0,
-            scale: 0.85,
-          },
-          {
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.7,
-            stagger: 0.15,
-            ease: 'back.out(1.3)',
-            scrollTrigger: {
-              trigger: cardsRef.current,
-              start: 'top bottom',
-              toggleActions: 'play none',
-            },
-          }
-        );
-
-        // Phase badges pop in
         const badges = cardsRef.current.querySelectorAll('.phase-badge');
-        gsap.fromTo(
-          badges,
-          {
-            scale: 0,
-            y: -20,
-          },
-          {
-            scale: 1,
-            y: 0,
-            duration: 0.5,
-            stagger: 0.15,
-            ease: 'back.out(2)',
-            scrollTrigger: {
-              trigger: cardsRef.current,
-              start: 'top bottom',
-              toggleActions: 'play none',
-            },
-            delay: 0.2,
-          }
-        );
-
-        // Icons spin and scale in
         const icons = cardsRef.current.querySelectorAll('.icon-box');
-        gsap.fromTo(
-          icons,
-          {
-            scale: 0,
-            rotation: -180,
-          },
-          {
-            scale: 1,
-            rotation: 0,
-            duration: 0.6,
-            stagger: 0.15,
-            ease: 'back.out(2.5)',
-            scrollTrigger: {
-              trigger: cardsRef.current,
-              start: 'top bottom',
-              toggleActions: 'play none',
-            },
-            delay: 0.4,
-          }
-        );
+
+        if (isMobile) {
+          // Simple mobile animation - fade in cards with minimal stagger
+          gsap.fromTo(
+            cards,
+            { y: 30, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.5,
+              stagger: 0.1,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: cardsRef.current,
+                start: 'top 110%',
+                toggleActions: 'play none none none',
+              },
+            }
+          );
+        } else {
+          // Desktop animations - full staggered entrance
+          gsap.fromTo(
+            cards,
+            { y: 50, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              stagger: 0.12,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: cardsRef.current,
+                start: 'top 110%',
+                toggleActions: 'play none none none',
+              },
+            }
+          );
+
+          // Phase badges fade in
+          gsap.fromTo(
+            badges,
+            { y: -15, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.5,
+              stagger: 0.12,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: cardsRef.current,
+                start: 'top 110%',
+                toggleActions: 'play none none none',
+              },
+              delay: 0.2,
+            }
+          );
+
+          // Icons scale in smoothly
+          gsap.fromTo(
+            icons,
+            { scale: 0, opacity: 0 },
+            {
+              scale: 1,
+              opacity: 1,
+              duration: 0.5,
+              stagger: 0.12,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: cardsRef.current,
+                start: 'top 110%',
+                toggleActions: 'play none none none',
+              },
+              delay: 0.3,
+            }
+          );
+        }
       }
 
       // CTA section entrance
@@ -181,44 +206,58 @@ const Process = () => {
         const ctaText = ctaRef.current.querySelector('.cta-text');
         const ctaButton = ctaRef.current.querySelector('.cta-button');
 
-        gsap.fromTo(
-          ctaText,
-          {
-            x: -30,
-            opacity: 0,
-          },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 0.6,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: ctaRef.current,
-              start: 'top bottom',
-              toggleActions: 'play none',
-            },
-          }
-        );
+        if (isMobile) {
+          // Simple mobile animation - fade in together
+          gsap.fromTo(
+            [ctaText, ctaButton],
+            { y: 20, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.5,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: ctaRef.current,
+                start: 'top 85%',
+                toggleActions: 'play none none none',
+              },
+            }
+          );
+        } else {
+          // Desktop animations - staggered entrance
+          gsap.fromTo(
+            ctaText,
+            { y: 20, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: ctaRef.current,
+                start: 'top 110%',
+                toggleActions: 'play none none none',
+              },
+            }
+          );
 
-        gsap.fromTo(
-          ctaButton,
-          {
-            scale: 0,
-            rotation: -10,
-          },
-          {
-            scale: 1,
-            rotation: 0,
-            duration: 0.6,
-            ease: 'elastic.out(1, 0.6)',
-            scrollTrigger: {
-              trigger: ctaRef.current,
-              start: 'top bottom',
-              toggleActions: 'play none',
-            },
-            delay: 0.2,
-          }
-        );
+          gsap.fromTo(
+            ctaButton,
+            { y: 20, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: ctaRef.current,
+                start: 'top 110%',
+                toggleActions: 'play none none none',
+              },
+              delay: 0.15,
+            }
+          );
+        }
       }
     }, sectionRef);
 
@@ -266,16 +305,16 @@ const Process = () => {
     <section ref={sectionRef} id="process" className="relative">
       <AbstractBackground variant="orange" pattern="dots" className="">
         <div ref={contentRef} className="relative w-full flex flex-col items-center justify-center px-6 lg:px-10 py-10">
-          {/* Decorative elements with animation */}
+          {/* Decorative elements with animation - desktop only */}
           <div
             ref={starRef1}
-            className="absolute right-[8%] top-[12%] text-7xl text-yellow/40 rotate-12 will-change-transform"
+            className="absolute right-[8%] top-[12%] text-7xl text-yellow/40 rotate-12 will-change-transform hidden md:block"
           >
             ✦
           </div>
           <div
             ref={starRef2}
-            className="absolute left-[6%] bottom-[18%] text-6xl text-white/20 -rotate-12 will-change-transform"
+            className="absolute left-[6%] bottom-[18%] text-6xl text-white/20 -rotate-12 will-change-transform hidden md:block"
           >
             ★
           </div>

@@ -20,18 +20,17 @@ const VideoSection = () => {
       // Simple entrance animation - plays once when section enters viewport
       gsap.fromTo(
         contentRef.current?.querySelectorAll('.animate-item') || [],
-        { y: 40, opacity: 0, scale: 0.95 },
+        { y: 40, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          scale: 1,
           stagger: 0.1,
           duration: 0.8,
-          ease: 'power2.out',
+          ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top bottom',
-            toggleActions: 'play none',
+            start: 'top 85%',
+            toggleActions: 'play none none none',
           },
         }
       );
@@ -124,7 +123,6 @@ const VideoSection = () => {
                     className="absolute inset-0 w-full h-full object-cover"
                     src="/video/video2.mp4"
                     muted={isMuted}
-                    loop
                     playsInline
                     onClick={togglePlay}
                     onTimeUpdate={handleTimeUpdate}

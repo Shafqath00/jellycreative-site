@@ -24,27 +24,31 @@ const Conversion = () => {
   const elementsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Floating stars animation
-      gsap.to(starRef1.current, {
-        y: -25,
-        x: 15,
-        rotation: 30,
-        duration: 3.5,
-        ease: 'sine.inOut',
-        repeat: -1,
-        yoyo: true,
-      });
+    const isMobile = window.innerWidth < 768;
 
-      gsap.to(starRef2.current, {
-        y: 20,
-        x: -10,
-        rotation: -25,
-        duration: 2.7,
-        ease: 'sine.inOut',
-        repeat: -1,
-        yoyo: true,
-      });
+    const ctx = gsap.context(() => {
+      // Floating stars animation - desktop only
+      if (!isMobile) {
+        gsap.to(starRef1.current, {
+          y: -25,
+          x: 15,
+          rotation: 30,
+          duration: 3.5,
+          ease: 'sine.inOut',
+          repeat: -1,
+          yoyo: true,
+        });
+
+        gsap.to(starRef2.current, {
+          y: 20,
+          x: -10,
+          rotation: -25,
+          duration: 2.7,
+          ease: 'sine.inOut',
+          repeat: -1,
+          yoyo: true,
+        });
+      }
 
       // Headline entrance animation
       if (headlineRef.current) {
@@ -53,38 +57,33 @@ const Conversion = () => {
 
         gsap.fromTo(
           headlineText,
+          { y: 30, opacity: 0 },
           {
-            x: -50,
-            opacity: 0,
-          },
-          {
-            x: 0,
+            y: 0,
             opacity: 1,
-            duration: 0.6,
-            ease: 'power2.out',
+            duration: 0.8,
+            ease: 'power3.out',
             scrollTrigger: {
               trigger: headlineRef.current,
-              start: 'top bottom',
-              toggleActions: 'play none',
+              start: 'top 85%',
+              toggleActions: 'play none none none',
             },
           }
         );
 
         gsap.fromTo(
           headlineBadge,
-          {
-            scale: 0,
-            rotation: -20,
-          },
+          { scale: isMobile ? 1 : 0, opacity: isMobile ? 0 : 1, y: isMobile ? 20 : 0 },
           {
             scale: 1,
-            rotation: 0,
+            opacity: 1,
+            y: 0,
             duration: 0.7,
-            ease: 'elastic.out(1, 0.6)',
+            ease: isMobile ? 'power3.out' : 'back.out(1.4)',
             scrollTrigger: {
               trigger: headlineRef.current,
-              start: 'top bottom',
-              toggleActions: 'play none',
+              start: 'top 85%',
+              toggleActions: 'play none none none',
             },
           }
         );
@@ -98,39 +97,33 @@ const Conversion = () => {
 
         gsap.fromTo(
           title,
-          {
-            y: 40,
-            opacity: 0,
-          },
+          { y: 30, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.6,
-            ease: 'power2.out',
+            duration: 0.7,
+            ease: 'power3.out',
             scrollTrigger: {
               trigger: copyRef.current,
-              start: 'top bottom',
-              toggleActions: 'play none',
+              start: 'top 85%',
+              toggleActions: 'play none none none',
             },
           }
         );
 
         gsap.fromTo(
           description,
-          {
-            y: 30,
-            opacity: 0,
-          },
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.5,
-            delay: 0.2,
-            ease: 'power2.out',
+            duration: 0.6,
+            delay: 0.15,
+            ease: 'power3.out',
             scrollTrigger: {
               trigger: copyRef.current,
-              start: 'top bottom',
-              toggleActions: 'play none',
+              start: 'top 85%',
+              toggleActions: 'play none none none',
             },
           }
         );
@@ -138,45 +131,39 @@ const Conversion = () => {
         // Staggered list items
         gsap.fromTo(
           listItems,
+          { y: 20, opacity: 0 },
           {
-            x: -30,
-            opacity: 0,
-          },
-          {
-            x: 0,
+            y: 0,
             opacity: 1,
             duration: 0.5,
             stagger: 0.1,
-            ease: 'back.out(1.5)',
+            ease: 'power3.out',
             scrollTrigger: {
               trigger: copyRef.current,
-              start: 'top bottom',
-              toggleActions: 'play none',
+              start: 'top 85%',
+              toggleActions: 'play none none none',
             },
-            delay: 0.4,
+            delay: 0.3,
           }
         );
 
-        // Number badges pop
+        // Number badges
         const badges = copyRef.current.querySelectorAll('.number-badge');
         gsap.fromTo(
           badges,
-          {
-            scale: 0,
-            rotation: -90,
-          },
+          { scale: 0, opacity: 0 },
           {
             scale: 1,
-            rotation: 0,
-            duration: 0.5,
+            opacity: 1,
+            duration: 0.4,
             stagger: 0.1,
-            ease: 'back.out(2.5)',
+            ease: 'power3.out',
             scrollTrigger: {
               trigger: copyRef.current,
-              start: 'top bottom',
-              toggleActions: 'play none',
+              start: 'top 85%',
+              toggleActions: 'play none none none',
             },
-            delay: 0.5,
+            delay: 0.35,
           }
         );
       }
@@ -188,43 +175,35 @@ const Conversion = () => {
 
         gsap.fromTo(
           label,
-          {
-            y: 20,
-            opacity: 0,
-          },
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.5,
-            ease: 'power2.out',
+            duration: 0.6,
+            ease: 'power3.out',
             scrollTrigger: {
               trigger: elementsRef.current,
-              start: 'top bottom',
-              toggleActions: 'play none',
+              start: 'top 85%',
+              toggleActions: 'play none none none',
             },
           }
         );
 
         gsap.fromTo(
           badges,
+          { y: 20, opacity: 0 },
           {
-            scale: 0,
-            opacity: 0,
-            y: 20,
-          },
-          {
-            scale: 1,
-            opacity: 1,
             y: 0,
-            duration: 0.4,
+            opacity: 1,
+            duration: 0.5,
             stagger: 0.08,
-            ease: 'back.out(2)',
+            ease: 'power3.out',
             scrollTrigger: {
               trigger: elementsRef.current,
-              start: 'top bottom',
-              toggleActions: 'play none',
+              start: 'top 85%',
+              toggleActions: 'play none none none',
             },
-            delay: 0.2,
+            delay: 0.15,
           }
         );
       }

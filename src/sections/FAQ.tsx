@@ -20,12 +20,12 @@ const FAQ = () => {
           y: 0,
           opacity: 1,
           stagger: 0.06,
-          duration: 0.6,
-          ease: 'power2.out',
+          duration: 0.7,
+          ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top bottom',
-            toggleActions: 'play none',
+            start: 'top 85%',
+            toggleActions: 'play none none none',
           },
         }
       );
@@ -76,7 +76,7 @@ const FAQ = () => {
           {/* Decorative elements */}
           <div className="absolute left-[5%] top-[8%] text-7xl text-yellow/40 rotate-12">✦</div>
           <div className="absolute right-[8%] bottom-[5%] text-6xl text-white/20 -rotate-12">★</div>
-          
+
           {/* Headline */}
           <div className="animate-item text-center mb-10 lg:mb-14">
             <div className="flex items-center justify-center gap-3 mb-2 flex-wrap">
@@ -102,9 +102,8 @@ const FAQ = () => {
                     {faq.question}
                   </span>
                   <div
-                    className={`w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-xl border-[3px] border-black transition-all duration-300 ${
-                      openIndex === index ? 'bg-orange rotate-0' : 'bg-yellow rotate-0'
-                    }`}
+                    className={`w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-xl border-[3px] border-black transition-all duration-300 ${openIndex === index ? 'bg-orange rotate-0' : 'bg-yellow rotate-0'
+                      }`}
                   >
                     {openIndex === index ? (
                       <Minus size={18} className="text-white" />
@@ -114,9 +113,8 @@ const FAQ = () => {
                   </div>
                 </button>
                 <div
-                  className={`overflow-hidden transition-all duration-300 ${
-                    openIndex === index ? 'max-h-40' : 'max-h-0'
-                  }`}
+                  className={`overflow-hidden transition-all duration-300 ${openIndex === index ? 'max-h-40' : 'max-h-0'
+                    }`}
                 >
                   <div className="px-5 lg:px-6 pb-5 lg:pb-6 pt-0">
                     <p className="text-black/70 leading-relaxed">{faq.answer}</p>

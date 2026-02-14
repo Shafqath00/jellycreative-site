@@ -25,17 +25,17 @@ const LeadForm = () => {
         const ctx = gsap.context(() => {
             gsap.fromTo(
                 contentRef.current?.querySelectorAll('.animate-item') || [],
-                { y: 60, opacity: 0 },
+                { y: 40, opacity: 0 },
                 {
                     y: 0,
                     opacity: 1,
                     stagger: 0.1,
                     duration: 0.8,
-                    ease: 'power2.out',
+                    ease: 'power3.out',
                     scrollTrigger: {
                         trigger: sectionRef.current,
-                        start: 'top bottom',
-                        toggleActions: 'play none',
+                        start: 'top 85%',
+                        toggleActions: 'play none none none',
                     },
                 }
             );
@@ -112,8 +112,8 @@ const LeadForm = () => {
                                             key={i}
                                             onClick={() => setFormData({ ...formData, service: item })}
                                             className={`px-5 py-3 rounded-full border-[3px] border-black font-bold text-sm transition-all ${formData.service === item
-                                                    ? 'bg-orange text-white shadow-[4px_4px_0_#000] translate-y-[-2px]'
-                                                    : 'bg-white text-black hover:bg-yellow hover:shadow-[4px_4px_0_#000] hover:translate-y-[-2px]'
+                                                ? 'bg-orange text-white shadow-[4px_4px_0_#000] translate-y-[-2px]'
+                                                : 'bg-white text-black hover:bg-yellow hover:shadow-[4px_4px_0_#000] hover:translate-y-[-2px]'
                                                 }`}
                                         >
                                             {item}
@@ -131,8 +131,8 @@ const LeadForm = () => {
                                             key={i}
                                             onClick={() => setFormData({ ...formData, budget: item })}
                                             className={`px-5 py-3 rounded-full border-[3px] border-black font-bold text-sm transition-all ${formData.budget === item
-                                                    ? 'bg-orange text-white shadow-[4px_4px_0_#000] translate-y-[-2px]'
-                                                    : 'bg-white text-black hover:bg-yellow hover:shadow-[4px_4px_0_#000] hover:translate-y-[-2px]'
+                                                ? 'bg-orange text-white shadow-[4px_4px_0_#000] translate-y-[-2px]'
+                                                : 'bg-white text-black hover:bg-yellow hover:shadow-[4px_4px_0_#000] hover:translate-y-[-2px]'
                                                 }`}
                                         >
                                             {item}
@@ -181,8 +181,8 @@ const LeadForm = () => {
                                 onClick={handleSubmit}
                                 disabled={loading || success}
                                 className={`w-full md:w-auto px-10 py-5 rounded-full border-[4px] border-black font-display font-bold text-lg uppercase transition-all disabled:opacity-70 disabled:cursor-not-allowed ${success
-                                        ? 'bg-green-500 text-white shadow-[6px_6px_0_#000]'
-                                        : 'bg-yellow text-black shadow-[6px_6px_0_#000] hover:shadow-[10px_10px_0_#000] hover:translate-y-[-3px]'
+                                    ? 'bg-green-500 text-white shadow-[6px_6px_0_#000]'
+                                    : 'bg-yellow text-black shadow-[6px_6px_0_#000] hover:shadow-[10px_10px_0_#000] hover:translate-y-[-3px]'
                                     }`}
                             >
                                 {loading ? (

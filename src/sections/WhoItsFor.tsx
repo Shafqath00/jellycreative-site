@@ -15,113 +15,112 @@ const WhoItsFor = () => {
   const examplesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const isMobile = window.innerWidth < 768;
+
     const ctx = gsap.context(() => {
       // Main entrance animation - plays when section enters viewport
       gsap.fromTo(
         contentRef.current?.querySelectorAll('.animate-item') || [],
-        { y: 50, opacity: 0 },
+        { y: 40, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.6,
+          duration: 0.8,
           stagger: 0.1,
-          ease: 'power2.out',
+          ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 80%',
+            start: 'top bottom',
             toggleActions: 'play none none none',
           },
         }
       );
 
-      // Floating stars animation
-      gsap.to(starRef1.current, {
-        y: -20,
-        x: 10,
-        rotation: 25,
-        duration: 3,
-        ease: 'sine.inOut',
-        repeat: -1,
-        yoyo: true,
-      });
+      // Floating stars animation - desktop only
+      if (!isMobile) {
+        gsap.to(starRef1.current, {
+          y: -20,
+          x: 10,
+          rotation: 25,
+          duration: 3,
+          ease: 'sine.inOut',
+          repeat: -1,
+          yoyo: true,
+        });
 
-      gsap.to(starRef2.current, {
-        y: 15,
-        x: -15,
-        rotation: -25,
-        duration: 2.5,
-        ease: 'sine.inOut',
-        repeat: -1,
-        yoyo: true,
-      });
+        gsap.to(starRef2.current, {
+          y: 15,
+          x: -15,
+          rotation: -25,
+          duration: 2.5,
+          ease: 'sine.inOut',
+          repeat: -1,
+          yoyo: true,
+        });
+      }
 
-      // Staggered card animation - triggers with section
+      // Staggered card animation
       if (cardsRef.current) {
         const cards = cardsRef.current.querySelectorAll('.perfect-card');
         gsap.fromTo(
           cards,
+          { y: 30, opacity: 0 },
           {
-            scale: 0.8,
-            opacity: 0,
-            y: 30,
-          },
-          {
-            scale: 1,
-            opacity: 1,
             y: 0,
-            duration: 0.5,
+            opacity: 1,
+            duration: 0.6,
             stagger: 0.08,
-            ease: 'back.out(1.4)',
+            ease: 'power3.out',
             scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 80%',
+              trigger: cardsRef.current,
+              start: 'top 95%',
               toggleActions: 'play none none none',
             },
           }
         );
       }
 
-      // Examples badges animation - triggers with section
+      // Examples badges animation
       if (examplesRef.current) {
         const badges = examplesRef.current.querySelectorAll('.example-badge');
-        gsap.fromTo(
-          badges,
-          {
-            scale: 0,
-            opacity: 0,
-          },
-          {
-            scale: 1,
-            opacity: 1,
-            duration: 0.4,
-            stagger: 0.06,
-            ease: 'back.out(2)',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 80%',
-              toggleActions: 'play none none none',
-            },
-          }
-        );
+
+        if (badges.length > 0) {
+          gsap.fromTo(
+            badges,
+            { y: 10, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.5,
+              stagger: 0.06,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: badges[0], // 🔥 FIRST badge only
+                start: '-300% 90%',
+                // markers: true,
+                toggleActions: 'play none none none',
+              },
+            }
+          );
+        }
       }
 
-      // Headline badge pop animation - triggers with section
+
+
+      // Headline badge animation - desktop only gets pop effect
       const headlineBadge = contentRef.current?.querySelector('.headline-badge');
       if (headlineBadge) {
         gsap.fromTo(
           headlineBadge,
-          {
-            scale: 0,
-            rotation: -15,
-          },
+          { scale: isMobile ? 1 : 0, rotation: isMobile ? 0 : -15 },
           {
             scale: 1,
             rotation: 0,
             duration: 0.6,
-            ease: 'elastic.out(1, 0.5)',
+            ease: isMobile ? 'power3.out' : 'back.out(1.4)',
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: 'top 80%',
+              start: 'top 95%',
               toggleActions: 'play none none none',
             },
           }
